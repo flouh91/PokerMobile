@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0f3d28"/>
+  <rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#d4af37" stroke-width="14"/>
+  <!-- Pik-Symbol in Gold -->
+  <path d="M256 96 C256 96 136 206 136 286 C136 334 174 366 216 366 C238 366 250 354 256 340 C262 354 274 366 296 366 C338 366 376 334 376 286 C376 206 256 96 256 96 Z" fill="#d4af37"/>
+  <!-- Fuß des Pik-Symbols -->
+  <path d="M242 332 L212 416 L300 416 L270 332 Z" fill="#d4af37"/>
+</svg>
