@@ -23,7 +23,7 @@
       --black: #1e293b;
       --text: #f8fafc;
       --muted: #cbd5e1;
-      --panel: rgba(7, 30, 20, 0.78);
+      --panel: rgba(7, 30, 20, 0.80);
       --border: rgba(212, 175, 55, 0.35);
       --success: #22c55e;
       --info: #38bdf8;
@@ -46,7 +46,7 @@
     }
 
     body {
-      padding: env(safe-area-inset-top) env(safe-area-inset-right) calc(24px + env(safe-area-inset-bottom)) env(safe-area-inset-left);
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) calc(28px + env(safe-area-inset-bottom)) env(safe-area-inset-left);
     }
 
     .container {
@@ -113,8 +113,8 @@
       cursor: pointer;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.82rem;
+      padding: 8px 11px;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--text);
       background: rgba(255, 255, 255, 0.08);
@@ -147,10 +147,41 @@
       color: #dcfce7;
     }
 
+    .btn-blue {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #e0f2fe;
+    }
+
     .btn-danger {
       background: rgba(239, 68, 68, 0.18);
       border-color: rgba(248, 113, 113, 0.4);
       color: #fee2e2;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 2000;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     /* Table Area */
@@ -239,6 +270,11 @@
       box-shadow: 0 0 14px rgba(212, 175, 55, 0.85), 0 0 4px rgba(255, 255, 255, 0.8);
     }
 
+    .card-slot.kicker-card {
+      border: 2.5px solid var(--info);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.85);
+    }
+
     .card-slot.drag-over {
       border-color: var(--info);
       transform: scale(1.06);
@@ -250,6 +286,28 @@
       color: rgba(212, 175, 55, 0.55);
       font-weight: 700;
     }
+
+    /* Quick delete X on filled slot */
+    .slot-clear-btn {
+      position: absolute;
+      top: -7px;
+      right: -7px;
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      border-radius: 50%;
+      background: #dc2626;
+      color: #fff;
+      border: 1.5px solid #fff;
+      font-size: 12px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      z-index: 5;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+    .slot-clear-btn:hover { background: #ef4444; }
 
     .card-inner {
       width: 100%;
@@ -310,6 +368,9 @@
       text-transform: uppercase;
       white-space: nowrap;
     }
+    .card-source-tag.kicker-tag {
+      color: #7dd3fc;
+    }
 
     /* Quick Input */
     .quick-form {
@@ -322,7 +383,7 @@
       border: 1px solid rgba(212, 175, 55, 0.28);
       border-radius: 12px;
       padding: 8px 10px;
-      max-width: 600px;
+      max-width: 620px;
       margin: 10px auto 0;
     }
 
@@ -340,7 +401,7 @@
       border-radius: 8px;
       color: var(--text);
       padding: 7px 10px;
-      font-size: 16px; /* Verhindert Auto-Zoom auf iOS */
+      font-size: 16px;
       outline: none;
     }
 
@@ -360,7 +421,7 @@
     }
 
     .quick-preview {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       padding: 3px 8px;
       border-radius: 6px;
       background: rgba(255, 255, 255, 0.08);
@@ -372,7 +433,11 @@
 
     .quick-preview.error {
       color: #fca5a5;
-      background: rgba(239, 68, 68, 0.18);
+      background: rgba(239, 68, 68, 0.2);
+    }
+    .quick-preview.warn {
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.2);
     }
 
     /* Main CTA */
@@ -566,7 +631,7 @@
 
     .players-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
       gap: 12px;
     }
 
@@ -595,7 +660,7 @@
     .player-name-input {
       font-size: 0.92rem;
       font-weight: 700;
-      padding: 4px 8px;
+      padding: 4px 6px;
       width: 100%;
       background: transparent;
       border-color: transparent;
@@ -603,6 +668,20 @@
     .player-name-input:focus {
       background: rgba(7, 30, 20, 0.9);
       border-color: var(--gold-light);
+    }
+
+    .win-badge-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
     }
 
     .btn-remove {
@@ -629,6 +708,18 @@
       font-size: 0.75rem;
       flex-shrink: 0;
     }
+
+    .player-quick-preview {
+      font-size: 0.7rem;
+      min-height: 16px;
+      color: var(--muted);
+      padding: 0 2px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .player-quick-preview.warn { color: #fde68a; }
+    .player-quick-preview.error { color: #fca5a5; }
 
     .player-hand-label {
       font-size: 0.74rem;
@@ -703,6 +794,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
     .modal-header h3 {
@@ -758,6 +850,21 @@
     }
     .rule-item strong { color: var(--gold-light); }
 
+    .scenario-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .scenario-btn strong { color: var(--gold-light); font-size: 0.9rem; }
+    .scenario-btn span { color: var(--muted); font-size: 0.78rem; font-weight: 400; }
+
     .history-item {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -779,12 +886,13 @@
         </div>
       </div>
       <div class="toolbar">
+        <button id="btnScenarios" class="btn-blue">🧩 Beispiele</button>
         <button id="btnQuiz" class="btn-purple">🎯 Quiz-Modus</button>
         <button id="btnHistory">🕒 Verlauf <span id="historyCount">0</span></button>
         <button id="btnRules">📖 Regelwerk</button>
-        <button id="btnRandomAll" class="btn-gold">🎲 Zufällig austeilen</button>
-        <button id="btnRandomBoard" class="btn-green">🃏 Nur Tisch zufällig</button>
-        <button id="btnReset" class="btn-danger">↺ Zurücksetzen</button>
+        <button id="btnRandomAll" class="btn-gold">🎲 Zufällig</button>
+        <button id="btnRandomBoard" class="btn-green">🃏 Nur Tisch</button>
+        <button id="btnReset" class="btn-danger">↺ Reset</button>
       </div>
     </header>
 
@@ -840,8 +948,9 @@
           </div>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:6px;">
-          <button id="btnRerollRiver" class="btn-green">↻ River neu ziehen</button>
-          <button id="btnRerollTurnRiver" class="btn-gold">🎲 Turn &amp; River neu</button>
+          <button id="btnShareResult" class="btn-blue">📋 Hand kopieren</button>
+          <button id="btnRerollRiver" class="btn-green">↻ River neu</button>
+          <button id="btnRerollTurnRiver" class="btn-gold">🎲 Turn &amp; River</button>
           <button id="btnHideResult">Ausblenden</button>
         </div>
       </div>
@@ -857,11 +966,17 @@
     <section>
       <div class="players-header">
         <h2>👥 Spieler <span id="playerCount" style="font-size:0.8rem; color:var(--muted);"></span></h2>
-        <button id="btnAddPlayer" class="btn-green">+ Spieler hinzufügen</button>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button id="btnResetWins" title="Siegeszähler auf 0 setzen">🏆 Siege 0</button>
+          <button id="btnAddPlayer" class="btn-green">+ Spieler hinzufügen</button>
+        </div>
       </div>
       <div id="playersGrid" class="players-grid"></div>
     </section>
   </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
 
   <!-- Card Picker Modal -->
   <div id="pickerModal" class="modal-backdrop">
@@ -876,6 +991,17 @@
       <div class="modal-body">
         <div id="pickerGrid" class="picker-grid"></div>
       </div>
+    </div>
+  </div>
+
+  <!-- Scenarios Modal -->
+  <div id="scenariosModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>🧩 Knifflige Beispiele laden</h3>
+        <button id="btnCloseScenarios">Schließen</button>
+      </div>
+      <div class="modal-body" id="scenariosBody"></div>
     </div>
   </div>
 
@@ -898,7 +1024,7 @@
           <div class="rule-item"><strong>8. Zwei Paare (Two Pair):</strong> Zwei verschiedene Paare. Ein drittes Paar verfällt, da nur 5 Karten zählen.</div>
           <div class="rule-item"><strong>9. Ein Paar (One Pair):</strong> Zwei Karten desselben Werts + drei Kicker.</div>
           <div class="rule-item"><strong>10. Höchste Karte (High Card):</strong> Keine Kombination – die höchste Karte gewinnt.</div>
-          <div class="rule-item"><strong>Kicker:</strong> Die höchste unbeteiligte Karte innerhalb der besten 5 Karten entscheidet bei Gleichstand.</div>
+          <div class="rule-item"><strong>Kicker:</strong> Die höchste unbeteiligte Karte innerhalb der besten 5 Karten entscheidet bei Gleichstand (in der Auswertung blau hervorgehoben).</div>
           <div class="rule-item"><strong>Split Pot (Unentschieden):</strong> Haben mehrere Spieler exakt dieselbe 5-Karten-Stärke, wird geteilt. Farben sind gleich stark.</div>
           <div class="rule-item"><strong>„Das Board spielt“:</strong> Bilden die 5 Tischkarten bereits die stärkste Hand, nutzt der Spieler keine Handkarte.</div>
           <div class="rule-item"><strong>Outs:</strong> Noch ungesehene Karten im Deck, die deine Hand am River zur Gewinnerhand verbessern.</div>
@@ -948,13 +1074,62 @@
     const RANK_BY_V = Object.fromEntries(RANKS.map(r => [r.v, r]));
     const SUIT_BY_KEY = Object.fromEntries(SUITS.map(s => [s.key, s]));
 
-    const STORAGE_KEY = 'poker_erklaerer_state_v1';
+    const SCENARIOS = [
+      {
+        title: '1. Counterfeited Two Pair (Drittes Paar verfällt)',
+        desc: 'Beide haben Zwei Paare (A-A-D-D). Das dritte Paar Neuner bringt nichts – der Kicker König gewinnt!',
+        board: ['ah', 'ak', 'dp', 'dr', '9h'],
+        players: [
+          { name: 'Anna', cards: ['9k', '2p'] },
+          { name: 'Tom', cards: ['kp', '3r'] }
+        ]
+      },
+      {
+        title: '2. Das Board spielt (Pocket Aces verlieren ihren Vorteil)',
+        desc: 'Auf dem Tisch liegt bereits eine Straße (A-K-D-B-10). Die Pocket Aces helfen nicht – Split Pot!',
+        board: ['ak', 'kp', 'dh', 'br', '10k'],
+        players: [
+          { name: 'Anna', cards: ['ap', 'ar'] },
+          { name: 'Tom', cards: ['2h', '3p'] }
+        ]
+      },
+      {
+        title: '3. Der 4er/5er-Flush auf dem Tisch',
+        desc: 'Alle haben einen Herz-Flush. Spieler 3 ersetzt die 7♥ durch seinen K♥ und gewinnt allein!',
+        board: ['ah', 'bh', '10h', '9h', '7h'],
+        players: [
+          { name: 'Anna', cards: ['6h', '5h'] },
+          { name: 'Tom', cards: ['ar', '4h'] },
+          { name: 'Max', cards: ['kh', '2r'] }
+        ]
+      },
+      {
+        title: '4. Vierling auf dem Tisch (6. Karte zählt nicht)',
+        desc: 'Beide haben Vierling Achter mit Ass als Kicker. Der König ist die 6. Karte und verfällt – Split Pot!',
+        board: ['8k', '8r', '8h', '8p', '2k'],
+        players: [
+          { name: 'Anna', cards: ['ah', '3r'] },
+          { name: 'Tom', cards: ['ap', 'kp'] }
+        ]
+      },
+      {
+        title: '5. Wheel-Straight (Ass als 1)',
+        desc: 'Beide haben die Straße A-2-3-4-5. Weder das zweite Ass noch die zweite Zwei zählen – Split Pot!',
+        board: ['ah', '2k', '3r', '4p', '9h'],
+        players: [
+          { name: 'Anna', cards: ['5k', '2r'] },
+          { name: 'Tom', cards: ['5h', 'ap'] }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'poker_erklaerer_state_v2';
 
     let state = {
       board: [null, null, null, null, null],
       players: [
-        { id: 1, name: 'Anna', cards: [null, null] },
-        { id: 2, name: 'Tom', cards: [null, null] }
+        { id: 1, name: 'Anna', cards: [null, null], wins: 0 },
+        { id: 2, name: 'Tom', cards: [null, null], wins: 0 }
       ],
       nextPlayerId: 3,
       history: [],
@@ -964,16 +1139,26 @@
       quizAnswered: false
     };
 
-    let activeSlot = null; // { type: 'board'|'player', index: number, playerId?: number }
+    let activeSlot = null;
     let dragSource = null;
     let lastEvaluation = null;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('poker_erklaerer_state_v1');
         if (!raw) return;
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.board) && Array.isArray(parsed.players)) {
+          parsed.players = parsed.players.map(p => ({ wins: 0, ...p }));
           state = { ...state, ...parsed, quizAnswered: false };
         }
       } catch (e) {}
@@ -1012,9 +1197,7 @@
     function buildDeck() {
       const deck = [];
       for (const s of SUITS) {
-        for (const r of RANKS) {
-          deck.push({ r: r.v, s: s.key });
-        }
+        for (const r of RANKS) deck.push({ r: r.v, s: s.key });
       }
       return deck;
     }
@@ -1032,13 +1215,10 @@
       if (!token) return null;
       let t = token.trim().toLowerCase();
       if (t.length < 2) return null;
-
-      // Suit mapping: k=Kreuz, r=Raute/Karo, h=Herz, p=Pik (+ engl. Fallback)
       const suitChar = t.slice(-1);
       const suitMap = { k: 'k', c: 'k', r: 'r', d: 'r', h: 'h', p: 'p', s: 'p' };
       const s = suitMap[suitChar];
       if (!s) return null;
-
       const rankStr = t.slice(0, -1);
       const rankMap = {
         'a': 14, '14': 14, '1': 14,
@@ -1074,13 +1254,13 @@
     function getCenterSVG(card) {
       const suit = SUIT_BY_KEY[card.s];
       const col = suit.color === 'red' ? '#d32f2f' : '#1e293b';
-      if (card.r === 13) { // König - Krone
+      if (card.r === 13) {
         return `<svg viewBox="0 0 64 64" fill="${col}" aria-label="König"><path d="M8 46L14 18l12 12 6-18 6 18 12-12 6 28H8zm2 6h44v5H10v-5z"/></svg>`;
       }
-      if (card.r === 12) { // Dame - Tiara
+      if (card.r === 12) {
         return `<svg viewBox="0 0 64 64" fill="${col}" aria-label="Dame"><path d="M12 44c0-10 6-16 10-20 2 5 6 8 10 8s8-3 10-8c4 4 10 10 10 20H12zm20-26l4-8 4 8-4 6-4-6zm-20 30h40v5H12v-5z"/></svg>`;
       }
-      if (card.r === 11) { // Bube - Barett / Feder
+      if (card.r === 11) {
         return `<svg viewBox="0 0 64 64" fill="${col}" aria-label="Bube"><path d="M14 40c0-12 8-20 18-20 7 0 13 4 16 10l4-10 4 4-6 18H14zm0 5h36v6H14v-6z"/></svg>`;
       }
       return `<span class="suit-big">${suit.symbol}</span>`;
@@ -1089,7 +1269,9 @@
     function renderCardEl(card, opts = {}) {
       const slot = document.createElement('div');
       slot.className = 'card-slot';
-      if (opts.winner) slot.classList.add('winner-card');
+      if (opts.kicker) slot.classList.add('kicker-card');
+      else if (opts.winner) slot.classList.add('winner-card');
+
       if (card) {
         slot.classList.add('filled');
         const suit = SUIT_BY_KEY[card.s];
@@ -1101,15 +1283,27 @@
             <div class="card-center">${getCenterSVG(card)}</div>
             <div class="card-corner bottom"><span>${rank.label}</span><span class="suit-sm">${suit.symbol}</span></div>
           </div>
-          ${opts.sourceTag ? `<div class="card-source-tag">${opts.sourceTag}</div>` : ''}
+          ${opts.sourceTag ? `<div class="card-source-tag${opts.kicker ? ' kicker-tag' : ''}">${opts.sourceTag}</div>` : ''}
         `;
+        if (opts.onClear) {
+          const xBtn = document.createElement('button');
+          xBtn.type = 'button';
+          xBtn.className = 'slot-clear-btn';
+          xBtn.title = 'Karte entfernen';
+          xBtn.textContent = '×';
+          xBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            opts.onClear();
+          });
+          slot.appendChild(xBtn);
+        }
       } else {
         slot.innerHTML = `<span class="empty-plus">+</span>`;
       }
       return slot;
     }
 
-    // --- Poker Hand Evaluator (5 to 7 cards) ---
+    // --- Poker Hand Evaluator ---
     function evaluate5(cards) {
       const ranks = cards.map(c => c.r).sort((a, b) => b - a);
       const suits = cards.map(c => c.s);
@@ -1163,9 +1357,7 @@
       } else if (isStraight) {
         category = 4;
         tiebreak = [straightHigh];
-        label = isWheel
-          ? `Straße (Ass bis Fünf)`
-          : `Straße (bis ${RANK_BY_V[straightHigh].name})`;
+        label = isWheel ? `Straße (Ass bis Fünf)` : `Straße (bis ${RANK_BY_V[straightHigh].name})`;
       } else if (groups[0].c === 3) {
         category = 3;
         const kickers = groups.slice(1).map(g => g.r).sort((a, b) => b - a);
@@ -1219,7 +1411,6 @@
           }
         }
       }
-      // Check third pair quirk for Aha moment
       const allCounts = {};
       cards.forEach(c => allCounts[c.r] = (allCounts[c.r] || 0) + 1);
       const pairsCount = Object.values(allCounts).filter(v => v >= 2).length;
@@ -1237,32 +1428,66 @@
     function explainVictory(winners, losers) {
       if (winners.length > 1) {
         const names = winners.map(w => w.player.name).join(' & ');
-        return `<strong>${names}</strong> teilen sich den Sieg! Alle haben eine exakt gleich starke 5-Karten-Kombination: <strong>${winners[0].hand.label}</strong>.`;
+        return {
+          text: `<strong>${names}</strong> teilen sich den Sieg! Alle haben eine exakt gleich starke 5-Karten-Kombination: <strong>${winners[0].hand.label}</strong>.`,
+          plain: `${names} teilen sich den Sieg (Split Pot): ${winners[0].hand.label}.`,
+          decisiveRank: null
+        };
       }
       const w = winners[0];
-      if (!losers.length) return `<strong>${w.player.name}</strong> gewinnt mit <strong>${w.hand.label}</strong>.`;
+      if (!losers.length) {
+        return {
+          text: `<strong>${w.player.name}</strong> gewinnt mit <strong>${w.hand.label}</strong>.`,
+          plain: `${w.player.name} gewinnt mit ${w.hand.label}.`,
+          decisiveRank: null
+        };
+      }
       const runnerUp = losers[0];
       if (w.hand.category > runnerUp.hand.category) {
-        return `<strong>${w.player.name}</strong> gewinnt mit <strong>${getCategoryName(w.hand.category)}</strong> gegen <strong>${getCategoryName(runnerUp.hand.category)}</strong> von ${runnerUp.player.name}.`;
+        return {
+          text: `<strong>${w.player.name}</strong> gewinnt mit <strong>${getCategoryName(w.hand.category)}</strong> gegen <strong>${getCategoryName(runnerUp.hand.category)}</strong> von ${runnerUp.player.name}.`,
+          plain: `${w.player.name} gewinnt mit ${getCategoryName(w.hand.category)} gegen ${getCategoryName(runnerUp.hand.category)} von ${runnerUp.player.name}.`,
+          decisiveRank: null
+        };
       }
-      // Same category, compare tiebreak
       for (let i = 0; i < w.hand.tiebreak.length; i++) {
         if (w.hand.tiebreak[i] !== runnerUp.hand.tiebreak[i]) {
-          const wRank = RANK_BY_V[w.hand.tiebreak[i]].name;
+          const wRankV = w.hand.tiebreak[i];
+          const wRank = RANK_BY_V[wRankV].name;
           const lRank = RANK_BY_V[runnerUp.hand.tiebreak[i]].name;
           if (w.hand.category === 5) {
-            return `Beide haben einen Flush, aber <strong>${w.player.name}</strong> hat die höhere Karte im Flush (<strong>${wRank}</strong> statt ${lRank}).`;
+            return {
+              text: `Beide haben einen Flush, aber <strong>${w.player.name}</strong> hat die höhere Karte im Flush (<strong>${wRank}</strong> statt ${lRank}).`,
+              plain: `Beide haben einen Flush, ${w.player.name} hat die höhere Karte im Flush (${wRank} statt ${lRank}).`,
+              decisiveRank: wRankV
+            };
           }
           if (w.hand.category === 4 || w.hand.category === 8) {
-            return `Beide haben eine Straße, aber <strong>${w.player.name}</strong> hat die höhere Straße (bis <strong>${wRank}</strong> statt ${lRank}).`;
+            return {
+              text: `Beide haben eine Straße, aber <strong>${w.player.name}</strong> hat die höhere Straße (bis <strong>${wRank}</strong> statt ${lRank}).`,
+              plain: `Beide haben eine Straße, ${w.player.name} hat die höhere Straße (bis ${wRank} statt ${lRank}).`,
+              decisiveRank: null
+            };
           }
           if (w.hand.category === 2 && i === 2) {
-            return `Beide haben die gleichen zwei Paare, aber <strong>${w.player.name}</strong> gewinnt durch den höheren Kicker (<strong>${wRank}</strong> statt ${lRank}).`;
+            return {
+              text: `Beide haben die gleichen zwei Paare, aber <strong>${w.player.name}</strong> gewinnt durch den höheren Kicker (<strong>${wRank}</strong> statt ${lRank}).`,
+              plain: `Gleiche zwei Paare – ${w.player.name} gewinnt durch den höheren Kicker (${wRank} statt ${lRank}).`,
+              decisiveRank: wRankV
+            };
           }
-          return `Beide haben <strong>${getCategoryName(w.hand.category)}</strong>, aber <strong>${w.player.name}</strong> hat die höhere Karte/Kicker (<strong>${wRank}</strong> statt ${lRank}).`;
+          return {
+            text: `Beide haben <strong>${getCategoryName(w.hand.category)}</strong>, aber <strong>${w.player.name}</strong> hat die höhere Karte / den besseren Kicker (<strong>${wRank}</strong> statt ${lRank}).`,
+            plain: `Beide haben ${getCategoryName(w.hand.category)}, ${w.player.name} gewinnt durch Kicker (${wRank} statt ${lRank}).`,
+            decisiveRank: wRankV
+          };
         }
       }
-      return `<strong>${w.player.name}</strong> gewinnt mit <strong>${w.hand.label}</strong>.`;
+      return {
+        text: `<strong>${w.player.name}</strong> gewinnt mit <strong>${w.hand.label}</strong>.`,
+        plain: `${w.player.name} gewinnt mit ${w.hand.label}.`,
+        decisiveRank: null
+      };
     }
 
     function computeEquityAndOuts() {
@@ -1276,7 +1501,6 @@
       let totalSims = 0;
 
       if (boardCards.length === 4) {
-        // Exact enumeration on turn
         for (const river of remaining) {
           const fullBoard = [...boardCards, river];
           const evals = activePlayers.map(p => ({ p, h: evaluateBestHand([...p.cards, ...fullBoard]) }));
@@ -1292,7 +1516,6 @@
           }
         }
       } else {
-        // Monte Carlo on flop
         const sims = 350;
         for (let i = 0; i < sims; i++) {
           const sh = shuffle(remaining);
@@ -1319,7 +1542,7 @@
       return out;
     }
 
-    // --- Rendering ---
+    // --- Drag & Drop ---
     function attachDragAndDrop(el, target) {
       el.draggable = !!getCardAt(target);
       el.addEventListener('dragstart', () => { dragSource = target; });
@@ -1354,6 +1577,7 @@
       }
     }
 
+    // --- Rendering ---
     function renderBoard() {
       const flop = document.getElementById('flopSlots');
       const turn = document.getElementById('turnSlots');
@@ -1366,13 +1590,43 @@
       }
 
       state.board.forEach((card, idx) => {
-        const el = renderCardEl(card, { winner: card && winCardIds.has(cardId(card)) });
+        const el = renderCardEl(card, {
+          winner: card && winCardIds.has(cardId(card)),
+          onClear: card ? () => {
+            state.board[idx] = null;
+            lastEvaluation = null;
+            saveState();
+            renderAll();
+          } : null
+        });
         el.addEventListener('click', () => openPicker({ type: 'board', index: idx }));
         attachDragAndDrop(el, { type: 'board', index: idx });
         if (idx < 3) flop.appendChild(el);
         else if (idx === 3) turn.appendChild(el);
         else river.appendChild(el);
       });
+    }
+
+    function updateQuickPreview(inputVal, previewEl) {
+      const val = inputVal.trim();
+      if (!val) {
+        previewEl.className = previewEl.dataset.baseClass;
+        previewEl.textContent = previewEl.dataset.defaultText || '';
+        return;
+      }
+      const { cards, errors } = parseTokens(val);
+      const used = usedCardSet();
+      const dupes = cards.filter(c => used.has(cardId(c)));
+      if (errors.length) {
+        previewEl.className = `${previewEl.dataset.baseClass} error`;
+        previewEl.textContent = `Unbekannt: ${errors.join(', ')}`;
+      } else if (dupes.length) {
+        previewEl.className = `${previewEl.dataset.baseClass} warn`;
+        previewEl.textContent = `${dupes.map(formatCardText).join(' ')} schon vergeben`;
+      } else {
+        previewEl.className = previewEl.dataset.baseClass;
+        previewEl.textContent = cards.map(formatCardText).join(' ');
+      }
     }
 
     function renderPlayers() {
@@ -1409,6 +1663,12 @@
         });
         top.appendChild(nameInput);
 
+        const winBadge = document.createElement('span');
+        winBadge.className = 'win-badge-counter';
+        winBadge.title = 'Gewonnene Runden (lokal gespeichert)';
+        winBadge.textContent = `🏆 ${p.wins || 0}`;
+        top.appendChild(winBadge);
+
         if (state.players.length > 2) {
           const rm = document.createElement('button');
           rm.className = 'btn-remove btn-danger';
@@ -1426,14 +1686,22 @@
         const slots = document.createElement('div');
         slots.className = 'slots-row';
         p.cards.forEach((c, idx) => {
-          const el = renderCardEl(c, { winner: c && winCardIds.has(cardId(c)) && winnerIds.has(p.id) });
+          const el = renderCardEl(c, {
+            winner: c && winCardIds.has(cardId(c)) && winnerIds.has(p.id),
+            onClear: c ? () => {
+              p.cards[idx] = null;
+              lastEvaluation = null;
+              saveState();
+              renderAll();
+            } : null
+          });
           el.addEventListener('click', () => openPicker({ type: 'player', playerId: p.id, index: idx }));
           attachDragAndDrop(el, { type: 'player', playerId: p.id, index: idx });
           slots.appendChild(el);
         });
         card.appendChild(slots);
 
-        // Quick input form per player
+        // Quick input form per player + live preview
         const qForm = document.createElement('form');
         qForm.className = 'player-quick-form';
         qForm.autocomplete = 'off';
@@ -1452,13 +1720,20 @@
         qBtn.textContent = 'Setzen';
         qForm.appendChild(qInput);
         qForm.appendChild(qBtn);
+
+        const qPreview = document.createElement('div');
+        qPreview.className = 'player-quick-preview';
+        qPreview.dataset.baseClass = 'player-quick-preview';
+        qPreview.dataset.defaultText = '';
+
+        qInput.addEventListener('input', () => updateQuickPreview(qInput.value, qPreview));
         qForm.addEventListener('submit', (e) => {
           e.preventDefault();
           handlePlayerQuickInput(p.id, qInput);
         });
         card.appendChild(qForm);
+        card.appendChild(qPreview);
 
-        // Current best hand preview
         if (p.cards[0] && p.cards[1] && boardFilled.length >= 3) {
           const h = evaluateBestHand([...p.cards, ...boardFilled]);
           const lbl = document.createElement('div');
@@ -1467,7 +1742,6 @@
           card.appendChild(lbl);
         }
 
-        // Equity & outs
         if (equity && equity[p.id]) {
           const eq = equity[p.id];
           const eqWrap = document.createElement('div');
@@ -1497,31 +1771,41 @@
     function handlePlayerQuickInput(playerId, inputEl) {
       const p = state.players.find(x => x.id === playerId);
       if (!p) return;
-      const { cards } = parseTokens(inputEl.value);
+      const { cards, errors } = parseTokens(inputEl.value);
+      if (errors.length) {
+        showToast(`Unbekannt: ${errors.join(', ')}`);
+        return;
+      }
       if (!cards.length) return;
 
       const used = usedCardSet();
       let placed = 0;
+      const skipped = [];
       for (const c of cards) {
-        if (used.has(cardId(c))) continue;
+        if (used.has(cardId(c))) {
+          skipped.push(formatCardText(c));
+          continue;
+        }
         const emptyIdx = p.cards.findIndex(x => x === null);
         if (emptyIdx !== -1) {
           p.cards[emptyIdx] = c;
           used.add(cardId(c));
           placed++;
         } else {
-          // Replace second card if user enters new cards
           break;
         }
       }
 
+      if (skipped.length) {
+        showToast(`⚠️ Schon vergeben: ${skipped.join(' ')}`);
+      }
       if (placed === 0) return;
+
       inputEl.value = '';
       lastEvaluation = null;
       saveState();
       renderAll();
 
-      // Auto-advance focus to next player with open slots
       if (p.cards[0] && p.cards[1]) {
         const curIdx = state.players.findIndex(x => x.id === playerId);
         let nextPlayer = null;
@@ -1546,7 +1830,7 @@
         return;
       }
       panel.classList.add('visible');
-      const { winners, ranked, why, ahaNotes } = lastEvaluation;
+      const { winners, ranked, why, ahaNotes, decisiveRank } = lastEvaluation;
 
       document.getElementById('resultHeadline').textContent = winners.length > 1
         ? `Unentschieden (Split Pot)! ${winners.map(w => w.player.name).join(' & ')}`
@@ -1582,9 +1866,11 @@
         cardsWrap.className = 'mini-cards';
         entry.hand.best5.forEach(c => {
           const isHand = entry.player.cards.some(pc => pc && cardId(pc) === cardId(c));
+          const isKicker = isWin && decisiveRank !== null && c.r === decisiveRank;
           cardsWrap.appendChild(renderCardEl(c, {
             winner: isWin,
-            sourceTag: isHand ? 'Hand' : (boardIds.has(cardId(c)) ? 'Tisch' : '')
+            kicker: isKicker,
+            sourceTag: isKicker ? 'Kicker' : (isHand ? 'Hand' : (boardIds.has(cardId(c)) ? 'Tisch' : ''))
           }));
         });
         row.appendChild(cardsWrap);
@@ -1595,12 +1881,12 @@
     function evaluateAndShow(saveToHistory = true) {
       const boardCards = state.board.filter(Boolean);
       if (boardCards.length < 3) {
-        alert('Bitte lege mindestens 3 Tischkarten (Flop) aus.');
+        showToast('Bitte mindestens 3 Tischkarten (Flop) auslegen.');
         return;
       }
       const active = state.players.filter(p => p.cards[0] && p.cards[1]);
       if (active.length < 2) {
-        alert('Bitte gib mindestens 2 Spielern je 2 Handkarten.');
+        showToast('Bitte mindestens 2 Spielern je 2 Handkarten geben.');
         return;
       }
 
@@ -1612,7 +1898,7 @@
       const best = ranked[0].hand;
       const winners = ranked.filter(r => compareHands(r.hand, best) === 0);
       const losers = ranked.filter(r => compareHands(r.hand, best) !== 0);
-      const why = explainVictory(winners, losers);
+      const exp = explainVictory(winners, losers);
 
       const ahaNotes = [];
       const boardOnly = boardCards.length === 5 ? evaluateBestHand(boardCards) : null;
@@ -1626,9 +1912,13 @@
         ahaNotes.push('🔄 <strong>Aha!-Moment – Drittes Paar verfällt:</strong> Es zählen immer nur die besten 5 Karten. Bei zwei Paaren wird das niedrigste dritte Paar ignoriert.');
       }
 
-      lastEvaluation = { winners, ranked, why, ahaNotes };
+      lastEvaluation = { winners, ranked, why: exp.text, whyPlain: exp.plain, ahaNotes, decisiveRank: exp.decisiveRank };
 
       if (saveToHistory) {
+        winners.forEach(w => {
+          const p = state.players.find(x => x.id === w.player.id);
+          if (p) p.wins = (p.wins || 0) + 1;
+        });
         state.history.unshift({
           ts: new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }),
           headline: winners.length > 1
@@ -1654,11 +1944,11 @@
       opts.innerHTML = '';
 
       if (!lastEvaluation) {
-        fb.textContent = 'Klicke auf „Zufällig austeilen“ und dann auf „Gewinner ermitteln & erklären“.';
+        fb.textContent = 'Klicke auf „Zufällig“ und dann auf „Gewinner ermitteln & erklären“.';
         return;
       }
-
       if (state.quizAnswered) return;
+      fb.style.color = '#f8fafc';
       fb.textContent = 'Wer gewinnt diese Runde?';
 
       const makeBtn = (label, guess) => {
@@ -1721,6 +2011,31 @@
       activeSlot = null;
     }
 
+    function renderScenarios() {
+      const body = document.getElementById('scenariosBody');
+      body.innerHTML = '';
+      SCENARIOS.forEach((sc) => {
+        const btn = document.createElement('button');
+        btn.className = 'scenario-btn';
+        btn.innerHTML = `<strong>${sc.title}</strong><span>${sc.desc}</span>`;
+        btn.onclick = () => {
+          state.board = sc.board.map(parseGermanCard);
+          state.players = sc.players.map((p, idx) => ({
+            id: idx + 1,
+            name: p.name,
+            cards: p.cards.map(parseGermanCard),
+            wins: 0
+          }));
+          state.nextPlayerId = sc.players.length + 1;
+          state.quizAnswered = !state.quizMode;
+          document.getElementById('scenariosModal').classList.remove('open');
+          evaluateAndShow(false);
+          showToast(`Beispiel geladen: ${sc.title.split('(')[0].trim()}`);
+        };
+        body.appendChild(btn);
+      });
+    }
+
     function renderHistory() {
       document.getElementById('historyCount').textContent = state.history.length;
       const body = document.getElementById('historyBody');
@@ -1748,6 +2063,26 @@
     document.getElementById('btnEvaluate').addEventListener('click', () => {
       state.quizAnswered = !state.quizMode;
       evaluateAndShow(true);
+    });
+
+    document.getElementById('btnShareResult').addEventListener('click', () => {
+      if (!lastEvaluation) return;
+      const boardText = state.board.filter(Boolean).map(formatCardText).join(' ');
+      const playersText = lastEvaluation.ranked
+        .map(r => `• ${r.player.name}: ${r.player.cards.map(formatCardText).join(' ')} → ${r.hand.label}`)
+        .join('
+');
+      const text = `🃏 Texas Hold'em Auswertung
+Tisch: ${boardText}
+
+${playersText}
+
+🏆 Ergebnis: ${lastEvaluation.whyPlain}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('📋 Hand in Zwischenablage kopiert!'));
+      } else {
+        prompt('Kopiere diesen Text:', text);
+      }
     });
 
     document.getElementById('btnRandomAll').addEventListener('click', () => {
@@ -1804,10 +2139,17 @@
       renderAll();
     });
 
+    document.getElementById('btnResetWins').addEventListener('click', () => {
+      state.players.forEach(p => p.wins = 0);
+      saveState();
+      renderPlayers();
+      showToast('Siegeszähler auf 0 gesetzt');
+    });
+
     document.getElementById('btnAddPlayer').addEventListener('click', () => {
       if (state.players.length >= 8) return;
       const id = state.nextPlayerId++;
-      state.players.push({ id, name: `Spieler ${id}`, cards: [null, null] });
+      state.players.push({ id, name: `Spieler ${id}`, cards: [null, null], wins: 0 });
       saveState();
       renderAll();
     });
@@ -1819,39 +2161,35 @@
       renderAll();
     });
 
-    // Board quick input live preview & submit
+    // Board quick input
     const boardQuickInput = document.getElementById('boardQuickInput');
     const boardQuickPreview = document.getElementById('boardQuickPreview');
+    boardQuickPreview.dataset.baseClass = 'quick-preview';
+    boardQuickPreview.dataset.defaultText = 'Vorschau';
 
-    boardQuickInput.addEventListener('input', () => {
-      const val = boardQuickInput.value.trim();
-      if (!val) {
-        boardQuickPreview.className = 'quick-preview';
-        boardQuickPreview.textContent = 'Vorschau';
-        return;
-      }
-      const { cards, errors } = parseTokens(val);
-      if (errors.length) {
-        boardQuickPreview.className = 'quick-preview error';
-        boardQuickPreview.textContent = `Unbekannt: ${errors.join(', ')}`;
-      } else {
-        boardQuickPreview.className = 'quick-preview';
-        boardQuickPreview.textContent = cards.map(formatCardText).join(' ');
-      }
-    });
+    boardQuickInput.addEventListener('input', () => updateQuickPreview(boardQuickInput.value, boardQuickPreview));
 
     document.getElementById('boardQuickForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const { cards } = parseTokens(boardQuickInput.value);
+      const { cards, errors } = parseTokens(boardQuickInput.value);
+      if (errors.length) {
+        showToast(`Unbekannt: ${errors.join(', ')}`);
+        return;
+      }
       if (!cards.length) return;
       const used = usedCardSet();
+      const skipped = [];
       for (const c of cards) {
-        if (used.has(cardId(c))) continue;
+        if (used.has(cardId(c))) {
+          skipped.push(formatCardText(c));
+          continue;
+        }
         const emptyIdx = state.board.findIndex(x => x === null);
         if (emptyIdx === -1) break;
         state.board[emptyIdx] = c;
         used.add(cardId(c));
       }
+      if (skipped.length) showToast(`⚠️ Schon vergeben: ${skipped.join(' ')}`);
       boardQuickInput.value = '';
       boardQuickPreview.className = 'quick-preview';
       boardQuickPreview.textContent = 'Vorschau';
@@ -1870,6 +2208,11 @@
       closePicker();
       renderAll();
     });
+    document.getElementById('btnScenarios').addEventListener('click', () => {
+      renderScenarios();
+      document.getElementById('scenariosModal').classList.add('open');
+    });
+    document.getElementById('btnCloseScenarios').addEventListener('click', () => document.getElementById('scenariosModal').classList.remove('open'));
     document.getElementById('btnRules').addEventListener('click', () => document.getElementById('rulesModal').classList.add('open'));
     document.getElementById('btnCloseRules').addEventListener('click', () => document.getElementById('rulesModal').classList.remove('open'));
     document.getElementById('btnHistory').addEventListener('click', () => document.getElementById('historyModal').classList.add('open'));
